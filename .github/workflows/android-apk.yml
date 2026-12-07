@@ -1,21 +1,36 @@
 name: Android APK
+
 on:
   workflow_dispatch:
   push:
     branches: [ main ]
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+
+      - name: Generate fresh Android v2 platform
+        run: |
+          cd flutter
+          mkdir -p /tmp/sdp_android
+          flutter create --platforms=android \
+            --org com.signaldoctorpro \
+            --project-name signal_doctor_pro \
+            /tmp/sdp_android
+          rm -rf android
+          cp -a /tmp/sdp_android/android android
+
       - run: cd flutter && flutter pub get
       - run: cd flutter && flutter analyze --no-fatal-infos
-
       - run: cd flutter && flutter test
       - run: cd flutter && flutter build apk --release
+
       - uses: actions/upload-artifact@v4
         with:
           name: signal-doctor-pro-v6.1.1-apk
