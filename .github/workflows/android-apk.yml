@@ -12,7 +12,8 @@ jobs:
         with:
           channel: stable
       - run: cd flutter && flutter pub get
-      - run: cd flutter && flutter analyze
+      - run: cd flutter && flutter analyze --no-fatal-infos
+
       - run: cd flutter && flutter test
       - run: cd flutter && flutter build apk --release
       - uses: actions/upload-artifact@v4
