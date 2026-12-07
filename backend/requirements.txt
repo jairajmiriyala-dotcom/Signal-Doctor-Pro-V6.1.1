@@ -1,0 +1,11 @@
+fastapi==0.115.12
+uvicorn[standard]==0.34.0
+pydantic-settings==2.8.1
+SQLAlchemy==2.0.39
+python-multipart==0.0.20
+cryptography==44.0.2
+requests==2.32.3
+scikit-learn==1.6.1
+xgboost==2.1.4
+lightgbm==4.6.0
+joblib==1.4.2

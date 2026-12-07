@@ -1,0 +1,17 @@
+name: signal_doctor_pro
+description: Signal Doctor Pro V6.1.1 Android client
+publish_to: none
+version: 6.1.1+611
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  http: ^1.2.2
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+flutter:
+  uses-material-design: true
